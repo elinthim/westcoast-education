@@ -1,14 +1,13 @@
-// import { courses } from '../data/courses.js';
-
-//console.log(courses);
-
 import { courses } from '../data/courses.js';
-import { formatDate, formatDays, formatPrice, formatCourseFormats } from '../lib/utils.js';
+import { createElement } from '../lib/dom.js';
+import { formatDate, formatPrice } from '../lib/utils.js';
 
-const course = courses[0];
+const list = createElement(
+  'ul',
+  {},
+  ...courses.map((course) =>
+    createElement('li', {}, `${course.title} – ${formatDate(course.startDate)} – ${formatPrice(course.cost)}`)
+  )
+);
 
-console.log(course.title);
-console.log(formatDate(course.startDate));
-console.log(formatDays(course.days));
-console.log(formatPrice(course.cost));
-console.log(formatCourseFormats(course));
+document.querySelector('main').append(list);
