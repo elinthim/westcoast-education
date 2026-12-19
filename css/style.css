@@ -500,3 +500,53 @@ select:focus {
 .filters .form-field {
   flex: 1 1 220px;
 }
+
+/* ---------- Details & booking ---------- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  text-decoration: none;
+}
+
+.two-column {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 800px) {
+  .two-column {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rounded-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--color-border);
+}
+
+.facts dt {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
