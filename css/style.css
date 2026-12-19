@@ -206,3 +206,76 @@ h1 {
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.8);
 }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block: 4rem;
+  background: var(--color-primary-light);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero .hero__eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.hero h1 {
+  max-width: 20ch;
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.hero p {
+  max-width: 55ch;
+  margin: 0 0 1.75rem;
+  font-size: 1.15rem;
+  color: var(--color-muted);
+}
+
+/* ---------- Quick links ---------- */
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.quick-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.quick-link::after {
+  content: '→';
+  font-size: 1.25rem;
+}
+
+.quick-link:hover {
+  background: var(--color-surface-alt);
+}
+
+.quick-link--sand {
+  border-top-color: var(--color-sand);
+}
+
+.quick-link--teal {
+  border-top-color: var(--color-teal);
+}
+
+.quick-link--rose {
+  border-top-color: var(--color-rose);
+}

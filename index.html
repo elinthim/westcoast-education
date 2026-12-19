@@ -7,16 +7,27 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
   <script type="module" src="js/pages/home.js"></script>
-
   <body>
   <header id="site-header" class="site-header"></header>
 
-  <main class="container section">
-    <h1>Westcoast Education</h1>
-    <a href="#" class="button">Se alla kurser</a>
+    <main>
+    <section class="hero">
+      <div class="container">
+        <p class="hero__eyebrow">IT-utbildningar sedan 1987</p>
+        <h1>Utbilda dig inom webb och mobil</h1>
+        <p>I snart 40 år har vi utbildat systemutvecklare på västkusten, i klassrum strax norr om Göteborg eller på distans.</p>
+        <a href="courses.html" class="button">Se alla kurser</a>
+      </div>
+    </section>
+
+    <nav class="container quick-links" aria-label="Snabblänkar">
+      <a href="courses.html" class="quick-link quick-link--sand">Alla kurser</a>
+      <a href="courses.html?format=classroom" class="quick-link quick-link--teal">Klassrumskurser</a>
+      <a href="courses.html?format=distance" class="quick-link quick-link--rose">Distanskurser</a>
+      <a href="login.html" class="quick-link">Mina sidor</a>
+    </nav>
   </main>
 
   <footer id="site-footer" class="site-footer"></footer>
 </body>
-
 </html>
