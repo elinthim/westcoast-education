@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logga in – Westcoast Education</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/pages/login.js"></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container section">
+    <form id="login-form" class="panel form form--narrow">
+      <h1>Logga in</h1>
+      <p id="form-message" class="message" role="alert"></p>
+      <div class="form-field">
+        <label for="email">E-postadress</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="form-field">
+        <label for="password">Lösenord</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="button">Logga in</button>
+      <p>Har du inget konto? <a id="register-link" href="register.html">Skapa konto</a></p>
+    </form>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

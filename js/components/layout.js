@@ -1,9 +1,9 @@
 import { createElement } from '../lib/dom.js';
+import { getCurrentUser, logout } from '../services/authService.js';
 
 const NAV_LINKS = [
   { href: 'index.html', label: 'Hem' },
   { href: 'courses.html', label: 'Kurser' },
-  { href: 'login.html', label: 'Logga in' },
 ];
 
 const getCurrentPage = () => window.location.pathname.split('/').pop() || 'index.html';
@@ -22,6 +22,26 @@ const createNavLink = ({ href, label }) => {
   );
 };
 
+const handleLogout = () => {
+  logout();
+  window.location.href = 'index.html';
+};
+
+const createUserItems = () => {
+  const user = getCurrentUser();
+  if (!user) return [createNavLink({ href: 'login.html', label: 'Logga in' })];
+
+  return [
+    user.role === 'admin' && createNavLink({ href: 'admin.html', label: 'Admin' }),
+    createElement('li', { className: 'nav__user' }, `Inloggad som ${user.name}`),
+    createElement(
+      'li',
+      {},
+      createElement('button', { type: 'button', className: 'nav__link', onClick: handleLogout }, 'Logga ut')
+    ),
+  ];
+};
+
 const renderHeader = () => {
   document.querySelector('#site-header').replaceChildren(
     createElement(
@@ -36,7 +56,7 @@ const renderHeader = () => {
       createElement(
         'nav',
         { 'aria-label': 'Huvudmeny' },
-        createElement('ul', { className: 'nav__list' }, ...NAV_LINKS.map(createNavLink))
+        createElement('ul', { className: 'nav__list' }, ...NAV_LINKS.map(createNavLink), ...createUserItems())
       )
     )
   );
