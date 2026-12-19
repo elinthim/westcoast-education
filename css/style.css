@@ -1,4 +1,5 @@
 /* Westcoast Education – stilmall */
+
 /* ---------- Variables ---------- */
 :root {
   --color-bg: #faf7f2;
@@ -18,7 +19,8 @@
   --color-error: #b42318;
   --radius: 4px;
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-heading: var(--font);
+  --font-logo: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
 }
 
 /* ---------- Base ---------- */
@@ -56,7 +58,8 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   color: var(--color-primary);
 }
@@ -119,6 +122,7 @@ h1 {
 .button:hover {
   background: var(--color-primary-dark);
 }
+
 /* ---------- Header ---------- */
 .site-header {
   background: var(--color-primary);
@@ -150,13 +154,13 @@ h1 {
   border: 2px solid rgba(255, 255, 255, 0.85);
   border-radius: 50%;
   box-shadow: inset 0 0 0 3px var(--color-primary), inset 0 0 0 4px rgba(255, 255, 255, 0.5);
-  font-family: var(--font-heading);
+  font-family: var(--font-logo);
   font-size: 1.35rem;
   font-weight: 600;
 }
 
 .logo__text {
-  font-family: var(--font-heading);
+  font-family: var(--font-logo);
   font-size: 1.3rem;
   line-height: 1.05;
   letter-spacing: 0.04em;
@@ -290,7 +294,9 @@ h1 {
 .course-card {
   display: flex;
   flex-direction: column;
+  border: 1px solid var(--color-border);
   background: var(--color-surface);
+  box-shadow: 0 2px 10px rgba(31, 45, 58, 0.06);
 }
 
 .course-card__image {
@@ -304,7 +310,7 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 1rem 0 0;
+  padding: 1.1rem 1.25rem 1.25rem;
 }
 
 .course-card__title {
@@ -343,37 +349,97 @@ h1 {
   color: var(--color-muted);
 }
 
-/* ---------- Dark band (makes colourful cards stand out) ---------- */
-.band-dark {
+/* ---------- Seal band: large watermark behind floating cards ---------- */
+.seal-band {
+  position: relative;
+  overflow: hidden;
   margin-top: 2.5rem;
   background: var(--color-primary);
+}
+
+.seal-band .section-label {
   color: #fff;
 }
 
-.band-dark .section-label,
-.band-dark .course-card__title {
-  color: #fff;
+.seal-band::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -120px;
+  width: 620px;
+  height: 620px;
+  transform: translateY(-50%);
+  background: url('../images/seal-white.svg') center / contain no-repeat;
+  opacity: 0.1;
+  pointer-events: none;
 }
 
-.band-dark .course-card {
-  background: transparent;
+.seal-band .container {
+  position: relative;
+  z-index: 1;
 }
 
-.band-dark .course-card__meta {
-  color: rgba(255, 255, 255, 0.75);
+.seal-band .course-card {
+  border: none;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.band-dark .tag {
-  border-color: rgba(255, 255, 255, 0.35);
-  color: rgba(255, 255, 255, 0.85);
+.seal-band .course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
 }
 
-.band-dark .button {
-  border-color: #fff;
-  background: #fff;
+/* ---------- Calendar (upcoming courses) ---------- */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.calendar-item {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+}
+
+.calendar-item__date {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.calendar-item__day {
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1;
   color: var(--color-primary);
 }
 
-.band-dark .button:hover {
-  background: var(--color-primary-light);
+.calendar-item__month {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.calendar-item__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.calendar-item__title a {
+  text-decoration: none;
+}
+
+.calendar-item__title a:hover {
+  text-decoration: underline;
+}
+
+.calendar-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
 }

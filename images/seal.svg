@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <path id="ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" />
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="none" stroke="#1d3a4f" stroke-width="3" />
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#1d3a4f" stroke-width="1.5" />
+  <circle cx="100" cy="100" r="58" fill="none" stroke="#1d3a4f" stroke-width="1.5" />
+  <text font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="#1d3a4f">
+    <textPath href="#ring">WESTCOAST EDUCATION · ANNO 1987 · </textPath>
+  </text>
+  <text x="100" y="104" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-weight="600" font-size="64" fill="#1d3a4f">W</text>
+</svg>
