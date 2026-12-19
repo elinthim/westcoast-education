@@ -1,6 +1,6 @@
 import { renderLayout } from '../components/layout.js';
 import { renderCourseCards } from '../components/courseCard.js';
-import { courses } from '../data/courses.js';
+import { getCourses } from '../services/courseService.js';
 import { createElement } from '../lib/dom.js';
 import { COURSE_AREAS, COURSE_FORMATS, getQueryParam } from '../lib/utils.js';
 
@@ -18,7 +18,7 @@ const matchesArea = (course, area) => area === 'all' || course.area === area;
 
 const updateCourseList = () => {
   const searchTerm = searchInput.value.trim().toLowerCase();
-  const filteredCourses = courses.filter(
+  const filteredCourses = getCourses().filter(
     (course) =>
       matchesSearch(course, searchTerm) &&
       matchesFormat(course, formatSelect.value) &&

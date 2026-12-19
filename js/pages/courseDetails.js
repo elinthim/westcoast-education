@@ -1,6 +1,6 @@
 import { renderLayout } from '../components/layout.js';
 import { createNotFound } from '../components/notFound.js';
-import { courses } from '../data/courses.js';
+import { getCourseById } from '../services/courseService.js';
 import { createElement } from '../lib/dom.js';
 import {
   COURSE_AREAS,
@@ -14,8 +14,6 @@ import {
 } from '../lib/utils.js';
 
 const container = document.querySelector('#course-details');
-
-const getCourseById = (id) => courses.find((course) => course.id === id);
 
 const createFact = (label, value) => [createElement('dt', {}, label), createElement('dd', {}, value)];
 
