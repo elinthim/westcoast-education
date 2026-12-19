@@ -30,7 +30,7 @@ const renderHeader = () => {
       createElement(
         'a',
         { href: 'index.html', className: 'logo', 'aria-label': 'Westcoast Education – startsida' },
-        createElement('span', { className: 'logo__seal', 'aria-hidden': 'true' }, 'W'),
+        createElement('img', { src: 'images/seal-white.svg', alt: '', className: 'logo__seal' }),
         createElement('span', { className: 'logo__text' }, 'Westcoast', createElement('br'), 'Education')
       ),
       createElement(
