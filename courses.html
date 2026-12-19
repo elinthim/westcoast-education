@@ -12,6 +12,24 @@
 
   <main class="container section">
     <h1>Alla kurser</h1>
+        <form class="filters" role="search" onsubmit="return false">
+      <div class="form-field">
+        <label for="search">Sök kurs</label>
+        <input type="search" id="search" placeholder="Titel eller kursnummer">
+      </div>
+      <div class="form-field">
+        <label for="format">Kursform</label>
+        <select id="format">
+          <option value="all">Alla</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="area">Område</label>
+        <select id="area">
+          <option value="all">Alla</option>
+        </select>
+      </div>
+    </form>
     <div id="course-list" class="course-grid"></div>
   </main>
 

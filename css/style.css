@@ -456,3 +456,47 @@ h1 {
   font-size: 0.9rem;
   color: var(--color-muted);
 }
+
+/* ---------- Form fields ---------- */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-field label,
+legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #c5cdd8;
+  border-radius: var(--radius);
+  background: #fff;
+  font: inherit;
+  color: var(--color-text);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  background: var(--color-surface-alt);
+}
+
+.filters .form-field {
+  flex: 1 1 220px;
+}
