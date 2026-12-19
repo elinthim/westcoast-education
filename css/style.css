@@ -279,3 +279,101 @@ h1 {
 .quick-link--rose {
   border-top-color: var(--color-rose);
 }
+
+/* ---------- Course cards ---------- */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.75rem;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+}
+
+.course-card__image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.course-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 0 0;
+}
+
+.course-card__title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.course-card__meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.course-card .button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--color-border);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.empty {
+  color: var(--color-muted);
+}
+
+/* ---------- Dark band (makes colourful cards stand out) ---------- */
+.band-dark {
+  margin-top: 2.5rem;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.band-dark .section-label,
+.band-dark .course-card__title {
+  color: #fff;
+}
+
+.band-dark .course-card {
+  background: transparent;
+}
+
+.band-dark .course-card__meta {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.band-dark .tag {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.band-dark .button {
+  border-color: #fff;
+  background: #fff;
+  color: var(--color-primary);
+}
+
+.band-dark .button:hover {
+  background: var(--color-primary-light);
+}

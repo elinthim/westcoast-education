@@ -1,16 +1,8 @@
 import { renderLayout } from '../components/layout.js';
+import { renderCourseCards } from '../components/courseCard.js';
 import { courses } from '../data/courses.js';
-import { createElement } from '../lib/dom.js';
-import { formatDate, formatPrice } from '../lib/utils.js';
+
+const getPopularCourses = () => courses.filter((course) => course.popular);
 
 renderLayout();
-
-const list = createElement(
-  'ul',
-  {},
-  ...courses.map((course) =>
-    createElement('li', {}, `${course.title} – ${formatDate(course.startDate)} – ${formatPrice(course.cost)}`)
-  )
-);
-
-document.querySelector('main').append(list);
+renderCourseCards(document.querySelector('#popular-courses'), getPopularCourses());
