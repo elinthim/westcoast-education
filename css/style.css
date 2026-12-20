@@ -630,3 +630,31 @@ fieldset {
   width: auto;
   accent-color: var(--color-primary);
 }
+
+/* ---------- Admin ---------- */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.admin-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .admin-layout {
+    grid-template-columns: minmax(320px, 1fr) minmax(0, 2fr);
+  }
+}
+
+/* Lets wide tables scroll inside their column instead of stretching the page */
+.admin-layout > * {
+  min-width: 0;
+}
+
+.admin-layout section h2 {
+  margin-top: 0;
+}

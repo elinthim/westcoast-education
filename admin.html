@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration – Westcoast Education</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/pages/admin.js"></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container section">
+    <h1>Administration</h1>
+
+    <div class="admin-layout">
+      <form id="course-form" class="panel form">
+        <h2>Lägg till kurs</h2>
+        <p id="form-message" class="message" role="status"></p>
+        <div class="form-field">
+          <label for="title">Kurstitel</label>
+          <input type="text" id="title" name="title" required>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="courseNumber">Kursnummer</label>
+            <input type="text" id="courseNumber" name="courseNumber" placeholder="WCE-401" required>
+          </div>
+          <div class="form-field">
+            <label for="days">Antal dagar</label>
+            <input type="number" id="days" name="days" min="1" max="60" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="cost">Kostnad (kr)</label>
+            <input type="number" id="cost" name="cost" min="0" step="100" required>
+          </div>
+          <div class="form-field">
+            <label for="startDate">Startdatum (valfritt)</label>
+            <input type="date" id="startDate" name="startDate">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="area">Område</label>
+          <select id="area" name="area" required></select>
+        </div>
+        <fieldset>
+          <legend>Kursform</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="classroom" checked> Klassrum</label>
+            <label class="choice"><input type="checkbox" name="distance" checked> Distans</label>
+          </div>
+        </fieldset>
+        <button type="submit" class="button">Lägg till kurs</button>
+      </form>
+
+      <section>
+        <h2>Bokningar per kurs</h2>
+        <div id="booking-overview" class="booking-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
