@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boka kurs – Westcoast Education</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/pages/booking.js"></script>
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="container section">
+    <h1>Boka kurs</h1>
+
+    <div id="booking-page" class="two-column">
+      <aside id="booking-summary" class="panel"></aside>
+
+      <form id="booking-form" class="panel form">
+        <div class="form-field">
+          <label for="customerName">Namn</label>
+          <input type="text" id="customerName" name="customerName" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="billingAddress">Faktureringsadress</label>
+          <input type="text" id="billingAddress" name="billingAddress" autocomplete="street-address" required>
+        </div>
+        <div class="form-field">
+          <label for="email">E-postadress</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="phone">Mobilnummer</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" pattern="[0-9 +\-]{7,}" required>
+        </div>
+        <fieldset>
+          <legend>Kursform</legend>
+          <div id="format-options" class="choices"></div>
+        </fieldset>
+        <button type="submit" class="button">Bekräfta bokning</button>
+      </form>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
